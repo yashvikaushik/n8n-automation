@@ -24,8 +24,7 @@ An n8n automation workflow that fetches daily lead records from Google Sheets, c
 - Daily Slack notifications.
 
 ## Workflow Screenshot
-
-![Daily Lead Summary Workflow](Daily leads.png)
+![Daily Lead Summary Workflow](Daily%20leads.png)
 
 ## Setup Instructions
 

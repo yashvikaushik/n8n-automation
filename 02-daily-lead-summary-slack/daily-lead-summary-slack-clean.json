@@ -1,0 +1,147 @@
+{
+  "name": "Daily Lead Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "7de61a0d-0993-4ff8-8a23-a2d21b294b33",
+      "name": "10pm schedule"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "YOUR_GOOGLE_SHEET",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REPLACE_WITH_YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_SHEET_TAB",
+          "mode": "list",
+          "cachedResultName": "YOUR_SHEET_TAB",
+          "cachedResultUrl": ""
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Date",
+              "lookupValue": "={{ $now.format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        0
+      ],
+      "id": "b68b1b52-70b5-4a39-8daf-aa76401cd5be",
+      "name": "Getting leads"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "Name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        0
+      ],
+      "id": "a68e3336-bda0-4224-a012-c58a173318e8",
+      "name": "Total Leads Count"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_USER_ID",
+          "mode": "list",
+          "cachedResultName": "REPLACE_WITH_SLACK_RECIPIENT"
+        },
+        "text": "=Today you have received {{ $json.count_Name }} leads",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        480,
+        0
+      ],
+      "id": "b53917e2-6471-4f93-96c5-e90df9b8ff9c",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "10pm schedule": {
+      "main": [
+        [
+          {
+            "node": "Getting leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Getting leads": {
+      "main": [
+        [
+          {
+            "node": "Total Leads Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Total Leads Count": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

@@ -25,7 +25,7 @@ An n8n automation workflow that fetches daily lead records from Google Sheets, c
 
 ## Workflow Screenshot
 
-![Daily Lead Summary Workflow](workflow.png)
+![Daily Lead Summary Workflow](Daily leads.png)
 
 ## Setup Instructions
 

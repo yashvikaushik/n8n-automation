@@ -2,9 +2,7 @@
 
 An AI-powered wellbeing assessment automation built using n8n and Google Gemini. MindCheck processes user responses from a wellbeing questionnaire, generates personalised wellbeing insights, and delivers beautifully designed HTML reports directly through email.
 
-## Live Demo
 
-🌐 **Website:** https://mindful-mosaic-report.lovable.app
 
 ## Overview
 

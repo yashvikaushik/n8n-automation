@@ -1,0 +1,94 @@
+{
+  "name": "Mental Health Report",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mindcheck-wellbeing-report",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "f43988db-6c06-4983-9e7e-04233de18072",
+      "name": "Mental health tracking"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Create a beautifully designed, personalised HTML wellbeing report for MindCheck using the assessment data and analysis below.\n\n**Assessment Data:**\n{{ JSON.stringify($json.body, null, 2) }}\n\n**Design Requirements:**\n- Premium, modern wellness aesthetic.\n- Warm ivory background, sage green accents and dark forest-green headings.\n- Rounded cards, subtle borders, generous spacing and clean typography.\n- Responsive layout suitable for desktop and mobile.\n- Maximum content width: 650px.\n\n**Report Structure:**\n\n1. **Header:** MindCheck branding and \"Your Personalised Wellbeing Report\".\n2. **Welcome:** Personalised greeting using the user's first name.\n3. **Overall Score:** Display the actual wellbeing score, band and a visual progress bar.\n4. **Six Wellbeing Areas:** Individual cards for Stress, Anxiety, Mood, Sleep, Motivation and Daily Habits, showing actual scores, labels and brief interpretations.\n5. **Key Insights:** Highlight strengths and areas needing attention.\n6. **Recommendations:** Provide 3–5 practical, personalised suggestions.\n7. **Closing:** An encouraging message and a gentle reminder that wellbeing fluctuates.\n8. **Footer:** MindCheck branding and a disclaimer that this is for self-reflection, not medical diagnosis.\n\n**Important Instructions:**\n- Use actual assessment data; never invent scores or details.\n- Maintain an empathetic, supportive and non-judgemental tone.\n- Never diagnose medical or mental health conditions.\n- Use email-compatible HTML with inline CSS and table-based layouts.\n- Do not use JavaScript, external stylesheets or external images.\n\n**Output:** Return ONLY a complete, ready-to-send HTML document. No Markdown, code fences or explanations."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        0
+      ],
+      "id": "fb9e5b51-32c9-48fc-84f8-ab712e950c60",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Mental health tracking').item.json.body.email }}",
+        "subject": "Your Mental Health Report is ready",
+        "message": "={{ $json.content.parts[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "26913afc-15e9-4a24-aa81-68c56c2b164b",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "Mental health tracking": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
